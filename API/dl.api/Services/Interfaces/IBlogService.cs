@@ -12,6 +12,9 @@ namespace dl.api.Services.Interfaces
         Task<bool> DeletePostAsync(int id);
 
         Task<IEnumerable<CategoryDto>> GetAllCategoriesAsync();
+        Task<CategoryDto> GetCategoryByIdAsync(int id);
+        Task<CategoryDto> UpdateCategoryAsync(int id, CategoryUpdateDto dto);
+        Task<bool> DeleteCategoryAsync(int id);
         Task<CategoryDto> CreateCategoryAsync(CategoryCreateDto dto);
     }
 }

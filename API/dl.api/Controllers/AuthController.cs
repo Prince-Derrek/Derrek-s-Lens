@@ -21,7 +21,6 @@ namespace dl.api.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Register([FromBody] UserRegisterDto registerDto)
         {
-            // By default, register as a standard "Reader"
             var result = await _userService.RegisterUserAsync(registerDto, role: "Reader");
 
             if (!result.Success)

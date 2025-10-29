@@ -95,7 +95,33 @@ namespace dl.api.Services.Implementation
             await _categoryRepository.SaveChangesAsync();
             return _mapper.Map<CategoryDto>(category);
         }
+        public async Task<CategoryDto> GetCategoryByIdAsync(int id)
+        {
+            var category = await _categoryRepository.GetByIdAsync(id);
+            return _mapper.Map<CategoryDto>(category);
+        }
+        public async Task<CategoryDto> UpdateCategoryAsync(int id, CategoryUpdateDto dto)
+        {
+            var category = await _categoryRepository.GetByIdAsync(id);
+            if (category == null) return null;
 
+            category.Name = dto.Name;
+            category.Description = dto.Description;
+
+            _categoryRepository.Update(category);
+            await _categoryRepository.SaveChangesAsync();
+
+            return _mapper.Map<CategoryDto>(category);
+        }
+        public async Task<bool> DeleteCategoryAsync(int id)
+        {
+            var category = await _categoryRepository.GetByIdAsync(id);
+            if (category == null) return false;
+
+            _categoryRepository.Delete(category);
+            await _categoryRepository.SaveChangesAsync();
+            return true;
+        }
 
         private string GenerateSlug(string title)
         {
