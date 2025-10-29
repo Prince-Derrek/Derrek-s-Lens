@@ -1,0 +1,35 @@
+﻿@model dl.ui.ViewModels.PostViewModel
+
+<div class="bg-slate-800 rounded-xl shadow-lg hover:shadow-cyan-500/50 transition-shadow duration-300 overflow-hidden">
+    <div class="p-6">
+        <span class="text-xs font-semibold inline-block py-1 px-3 uppercase rounded-full dev-accent bg-slate-700/50">
+            @Model.CategoryName
+        </span>
+
+        <h2 class="mt-2 text-2xl font-extrabold text-slate-50 hover:text-cyan-400 transition duration-150">
+            <a asp-controller="Home" asp-action="PostDetail" asp-route-slug="@Model.Slug">
+                @Model.Title
+            </a>
+        </h2>
+
+        <p class="mt-4 text-slate-300 text-sm">
+            @Model.ContentSnippet
+        </p>
+
+        <div class="mt-6 flex items-center justify-between text-sm text-slate-400">
+            <span>
+                <span class="font-medium text-cyan-400">@Model.CommentCount</span> Comments
+            </span>
+            <span>
+                Published: @Model.CreatedAt.ToShortDateString()
+            </span>
+        </div>
+
+        <div class="mt-6">
+            <a asp-controller="Home" asp-action="PostDetail" asp-route-slug="@Model.Slug"
+               class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-semibold transition duration-150">
+                Read Full Article &rarr;
+            </a>
+        </div>
+    </div>
+</div>

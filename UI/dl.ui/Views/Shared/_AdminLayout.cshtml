@@ -1,0 +1,66 @@
+﻿@{
+    // Inherit from the main application layout
+    Layout = "_Layout";
+}
+@using System.Security.Claims
+@using System.Linq
+
+<!-- Styles specific to admin area can go here -->
+
+<div class="min-h-screen flex flex-col md:flex-row bg-slate-900 text-slate-100">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-64 bg-slate-800 p-4 shadow-xl md:shadow-none md:border-r border-slate-700">
+        <div class="sticky top-0">
+            <h2 class="text-xl font-bold text-cyan-400 mb-6 border-b border-slate-700 pb-2">Admin Panel</h2>
+            <nav>
+                <ul class="space-y-2">
+                    <li>
+                        <a asp-controller="Admin" asp-action="Dashboard" class="flex items-center p-3 rounded-lg text-slate-200 hover:bg-slate-700 transition duration-150">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l-7-7-7 7m10 11v-10a1 1 0 00-1-1h-3m-10 11l7-7 7 7"></path></svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="mt-4 pt-4 border-t border-slate-700">
+                        <span class="text-xs font-semibold uppercase text-slate-400 px-3 py-1 block">Content</span>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="CreatePost" class="flex items-center p-3 rounded-lg text-slate-200 hover:bg-slate-700 transition duration-150">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            New Post
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Admin" asp-action="Dashboard" class="flex items-center p-3 rounded-lg text-slate-200 hover:bg-slate-700 transition duration-150">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            View All Posts
+                        </a>
+                    </li>
+
+                    @* Only show Category Management link if user has the 'Admin' role *@
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li>
+                            <a asp-controller="Admin" asp-action="ManageCategories" class="flex items-center p-3 rounded-lg text-slate-200 hover:bg-slate-700 transition duration-150">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v2M7 7h10"></path></svg>
+                                Categories
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+
+            <div class="mt-8 pt-4 border-t border-slate-700 text-sm text-slate-400">
+                Logged in as: <span class="text-cyan-400 font-medium">@User.Identity.Name</span>
+                <p>Role: <span class="font-medium">@(User.FindFirst(ClaimTypes.Role)?.Value ?? "Author")</span></p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow p-4 md:p-8">
+        <div class="max-w-4xl mx-auto">
+            @RenderBody()
+        </div>
+    </main>
+</div>

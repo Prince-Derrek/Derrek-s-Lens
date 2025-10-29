@@ -1,0 +1,62 @@
+﻿@model dl.ui.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Admin Login";
+    Layout = "_Layout";
+}
+
+<div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-slate-800 p-8 rounded-xl shadow-2xl shadow-cyan-500/10 border border-slate-700">
+        <div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-slate-50">
+                Sign in to your <span class="dev-accent">Admin</span> Account
+            </h2>
+            <p class="mt-2 text-center text-sm text-slate-400">
+                Use the credentials created during backend seeding.
+            </p>
+        </div>
+
+        <form class="mt-8 space-y-6" asp-controller="Account" asp-action="Login" method="POST">
+            <div asp-validation-summary="ModelOnly" class="text-red-400 text-sm p-2 bg-red-900/20 rounded-lg border border-red-700" role="alert"></div>
+
+            <input type="hidden" asp-for="Email" />
+            <input type="hidden" asp-for="Password" />
+
+            <div class="rounded-md shadow-sm -space-y-px">
+                <div>
+                    <label asp-for="Email" class="sr-only">Email address</label>
+                    <input asp-for="Email" autocomplete="email" required
+                           class="appearance-none rounded-none relative block w-full px-3 py-2 border border-slate-700 placeholder-slate-500 text-slate-50 bg-slate-900 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 focus:z-10 sm:text-sm rounded-t-md"
+                           placeholder="Email address (admin@blog.com)">
+                    <span asp-validation-for="Email" class="text-red-400 text-xs mt-1 block"></span>
+                </div>
+                <div class="mt-4">
+                    <label asp-for="Password" class="sr-only">Password</label>
+                    <input asp-for="Password" autocomplete="current-password" required
+                           class="appearance-none rounded-none relative block w-full px-3 py-2 border border-slate-700 placeholder-slate-500 text-slate-50 bg-slate-900 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 focus:z-10 sm:text-sm rounded-b-md"
+                           placeholder="Password (AdminSecurePassword123!)">
+                    <span asp-validation-for="Password" class="text-red-400 text-xs mt-1 block"></span>
+                </div>
+            </div>
+
+            <div>
+                <button type="submit"
+                        class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-slate-900 bg-cyan-400 hover:bg-cyan-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition duration-150">
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                        <!-- Icon Placeholder -->
+                        <svg class="h-5 w-5 text-cyan-700 group-hover:text-cyan-800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                        </svg>
+                    </span>
+                    Sign in
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

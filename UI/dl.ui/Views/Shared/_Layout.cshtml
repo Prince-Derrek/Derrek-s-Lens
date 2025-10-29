@@ -1,0 +1,78 @@
+﻿@using System.Security.Claims
+
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Developer Blog</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .dev-accent {
+            color: #38bdf8; 
+        }
+        .dev-bg-accent {
+            background-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="h-full antialiased text-slate-100">
+    <div class="min-h-full flex flex-col">
+        
+        <header class="bg-slate-800 shadow-md sticky top-0 z-50">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Top">
+                <div class="w-full py-4 flex items-center justify-between border-b border-slate-700 lg:border-none">
+                    <div class="flex items-center">
+                        <a href="/" class="text-2xl font-bold dev-accent hover:text-cyan-300 transition duration-150">
+                            &lt;DevBlog/&gt;
+                        </a>
+                        <div class="hidden ml-10 space-x-8 lg:block">
+                            <a asp-area="" asp-controller="Home" asp-action="Index" class="text-base font-medium text-slate-300 hover:text-slate-50 transition duration-150">
+                                Posts
+                            </a>
+                            <a asp-area="" asp-controller="Home" asp-action="Categories" class="text-base font-medium text-slate-300 hover:text-slate-50 transition duration-150">
+                                Categories
+                            </a>
+                            <a asp-area="" asp-controller="Home" asp-action="About" class="text-base font-medium text-slate-300 hover:text-slate-50 transition duration-150">
+                                About
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ml-10 space-x-4">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-area="" asp-controller="Account" asp-action="Dashboard" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-slate-900 bg-cyan-400 hover:bg-cyan-300 transition duration-150">
+                                Admin Dashboard
+                            </a>
+                            <a asp-area="" asp-controller="Account" asp-action="Logout" class="inline-flex items-center px-4 py-2 border border-slate-600 text-sm font-medium rounded-md text-slate-100 hover:bg-slate-700 transition duration-150">
+                                Logout
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-area="" asp-controller="Account" asp-action="Login" class="inline-flex items-center px-4 py-2 border border-slate-600 text-sm font-medium rounded-md text-slate-100 hover:bg-slate-700 transition duration-150">
+                                Login
+                            </a>
+                        }
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main role="main" class="flex-grow pb-16">
+            <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+                @RenderBody()
+            </div>
+        </main>
+
+        <footer class="bg-slate-800 border-t border-slate-700">
+            <div class="max-w-7xl mx-auto py-4 px-4 overflow-hidden sm:px-6 lg:px-8">
+                <p class="text-center text-base text-slate-400">
+                    &copy; @DateTime.Now.Year Personal Developer Blog. Powered by ASP.NET Core & Tailwind CSS.
+                </p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

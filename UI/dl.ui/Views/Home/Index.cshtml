@@ -1,0 +1,38 @@
+﻿@model IEnumerable<dl.ui.ViewModels.PostViewModel>
+
+@{
+    ViewData["Title"] = "Latest Articles";
+}
+
+<div class="text-center py-10">
+    <h1 class="text-4xl font-extrabold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl">
+        <span class="dev-accent">&lt;</span>Code<span class="dev-accent">/&gt;</span> &amp; Architecture
+    </h1>
+    <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-400">
+        A professional journal for modern C#, .NET, and Cloud Engineering.
+    </p>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="bg-red-900/50 text-red-300 p-4 rounded-lg mb-6 border border-red-700">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="mt-12 grid gap-8 lg:grid-cols-3 md:grid-cols-2">
+    @if (Model.Any())
+    {
+        @foreach (var post in Model)
+        {
+            <partial name="_PostCardPartial" model="post" />
+        }
+    }
+    else
+    {
+        <div class="lg:col-span-3 text-center p-10 bg-slate-800 rounded-xl">
+            <h3 class="text-xl font-semibold text-slate-300">No Posts Found</h3>
+            <p class="mt-2 text-slate-400">The blog API is running, but no content has been published yet.</p>
+        </div>
+    }
+</div>
